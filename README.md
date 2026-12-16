@@ -1,8 +1,5 @@
 # StreamSense
 
-> Final Project Internet of Things (Kelas C - Kelompok 9), Departemen Teknologi Informasi, Institut Teknologi Sepuluh Nopember (ITS), Surabaya, 2026.
-> Dibuat oleh: Yovi Prayudya Rizky Ramadhani (5027251107), Kaisar Hanif Pratama (5027241029), Ashkhabil Abror Budihardjo (5027251049), dan Daffa Ulhaq Fadhlurrahman (5027251033).
-
 StreamSense adalah sistem studio cerdas berbasis Internet of Things (IoT) yang digabungkan dengan Machine Learning dan Computer Vision, lalu dihubungkan langsung ke **OBS Studio** melalui **OBS WebSocket**. Sistem ini memantau kondisi ruang rekaman maupun kondisi kreator secara langsung selama proses recording ataupun livestreaming berlangsung, sekaligus mengendalikan aktuator ruangan secara otomatis dan mengirim peringatan ke dashboard serta Discord.
 
 ## Apa saja yang ada di proyek ini
