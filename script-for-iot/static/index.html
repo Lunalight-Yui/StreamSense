@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#070b14" />
+  <title>StreamSense - Studio Cerdas</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23070b14'/%3E%3Ccircle cx='32' cy='28' r='12' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Cpath d='M20 48h24' stroke='url(%23g)' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-a"></div>
+  <div class="bg-glow bg-glow-b"></div>
+  <div class="bg-grid"></div>
+
+  <svg class="svg-defs" aria-hidden="true">
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+    <symbol id="i-temp" viewBox="0 0 24 24"><path d="M14 14.76V5a2 2 0 0 0-4 0v9.76a4 4 0 1 0 4 0Z"/><path d="M12 9v6"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2s7 7.2 7 12a7 7 0 0 1-14 0C5 9.2 12 2 12 2Z"/></symbol>
+    <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8h10a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h7"/></symbol>
+    <symbol id="i-ruler" viewBox="0 0 24 24"><path d="m3 17 14-14 4 4L7 21l-4-4Z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="4"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3v13H4V7Z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></symbol>
+    <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z"/><path d="M17 9h2a2 2 0 0 1 0 4h-2M6 3v2M10 3v2M14 3v2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 21h20L12 3Z"/><path d="M12 9v5M12 17h.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-discord" viewBox="0 0 24 24"><path d="M8.5 6.5A13 13 0 0 1 12 6a13 13 0 0 1 3.5.5C18 9 19 12 19 15c-1.4 1.4-3 2.1-4.5 2.4l-.8-1.6c.5-.2 1-.5 1.5-.9-2.1 1-4.3 1-6.4 0 .5.4 1 .7 1.5.9l-.8 1.6C8 17.1 6.4 16.4 5 15c0-3 1-6 3.5-8.5Z"/><circle cx="9.5" cy="12" r="1.2"/><circle cx="14.5" cy="12" r="1.2"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v5L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 8V3"/><path d="M7 15h10"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l2-7 4 14 2-7h6"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="4"/><path d="M6 20h12M12 2v2M4 10H2M22 10h-2"/></svg>
+      </div>
+      <div class="brand-copy">
+        <h1>StreamSense</h1>
+        <p>Studio cerdas untuk kreator</p>
+      </div>
+    </div>
+    <div class="top-right">
+      <div class="status-strip">
+        <span class="pill" id="pill-mqtt" title="Status MQTT"><i class="dot"></i><span id="mqttText">MQTT</span></span>
+        <span class="pill" id="pill-obs" title="Status OBS WebSocket"><i class="dot"></i><span id="obsText">OBS</span></span>
+        <span class="pill" id="pill-device"><i class="dot"></i><span id="deviceText">Perangkat</span></span>
+        <span class="pill onair-pill" id="pill-onair"><i class="dot"></i><span id="onairText">OFF AIR</span></span>
+      </div>
+      <div class="clock" id="clock">--:--:--</div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="col-main">
+      <article class="card hero" id="heroCard">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="live-dot"></span> Ready to Live Check</div>
+          <h2 id="readyHeadline">Menunggu data sensor</h2>
+          <p id="readySub">Jalankan simulator atau hubungkan ESP32 untuk mulai memantau studio.</p>
+          <div class="hero-meta">
+            <span><svg><use href="#i-activity"/></svg><b id="heroDevice">Belum ada perangkat</b></span>
+            <span><svg><use href="#i-clock"/></svg>Data terakhir <b id="heroLastSeen">-</b></span>
+            <span><svg><use href="#i-alert"/></svg><b id="heroAlertCount">0</b> alert aktif</span>
+          </div>
+        </div>
+        <div class="score-ring score-bad" id="readyRing" style="--score: 0">
+          <div class="ring-inner">
+            <strong id="readyScore">0</strong>
+            <span>ready score</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card checklist-card">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Persiapan</span>
+            <h3>Checklist sebelum live</h3>
+          </div>
+          <span class="status-badge unknown" id="checklistStatus">Menunggu data</span>
+        </div>
+        <div class="checklist-grid" id="checklistGrid">
+          <div class="check-item unknown"><span class="check-icon">?</span><div><b>Pencahayaan</b><small>Menunggu data sensor</small></div><em>-</em></div>
+          <div class="check-item unknown"><span class="check-icon">?</span><div><b>Kebisingan</b><small>Menunggu data sensor</small></div><em>-</em></div>
+          <div class="check-item unknown"><span class="check-icon">?</span><div><b>Suhu</b><small>Menunggu data sensor</small></div><em>-</em></div>
+          <div class="check-item unknown"><span class="check-icon">?</span><div><b>Kelembapan</b><small>Menunggu data sensor</small></div><em>-</em></div>
+          <div class="check-item unknown"><span class="check-icon">?</span><div><b>Kualitas udara</b><small>Menunggu data sensor</small></div><em>-</em></div>
+          <div class="check-item unknown"><span class="check-icon">?</span><div><b>Jarak ke layar</b><small>Menunggu data sensor</small></div><em>-</em></div>
+        </div>
+      </article>
+
+      <div class="section-head sensors-head">
+        <div>
+          <span class="eyebrow">Telemetri</span>
+          <h3>Sensor langsung</h3>
+        </div>
+        <span class="last-update" id="lastUpdate">Menunggu data</span>
+      </div>
+
+      <div class="sensor-grid">
+        <article class="card sensor-card" id="sensor-lux">
+          <div class="sensor-top">
+            <span class="sensor-icon i-lux"><svg><use href="#i-sun"/></svg></span>
+            <span class="status-badge unknown" id="luxBadge">Menunggu</span>
+          </div>
+          <p class="sensor-label">Cahaya wajah</p>
+          <div class="sensor-value"><strong id="luxValue">--</strong><span>lux</span></div>
+          <div class="meter"><i id="luxMeter"></i></div>
+          <p class="sensor-foot">Ideal 300 - 1000 lux</p>
+        </article>
+
+        <article class="card sensor-card" id="sensor-noise">
+          <div class="sensor-top">
+            <span class="sensor-icon i-noise"><svg><use href="#i-volume"/></svg></span>
+            <span class="status-badge unknown" id="noiseBadge">Menunggu</span>
+          </div>
+          <p class="sensor-label">Kebisingan</p>
+          <div class="sensor-value"><strong id="noiseValue">--</strong><span>dB</span></div>
+          <div class="meter"><i id="noiseMeter"></i></div>
+          <p class="sensor-foot">Ideal di bawah 45 dB</p>
+        </article>
+
+        <article class="card sensor-card" id="sensor-temp">
+          <div class="sensor-top">
+            <span class="sensor-icon i-temp"><svg><use href="#i-temp"/></svg></span>
+            <span class="status-badge unknown" id="tempBadge">Menunggu</span>
+          </div>
+          <p class="sensor-label">Suhu ruangan</p>
+          <div class="sensor-value"><strong id="tempValue">--</strong><span>&deg;C</span></div>
+          <div class="meter"><i id="tempMeter"></i></div>
+          <p class="sensor-foot">Ideal 20 - 26.5 &deg;C</p>
+        </article>
+
+        <article class="card sensor-card" id="sensor-humidity">
+          <div class="sensor-top">
+            <span class="sensor-icon i-hum"><svg><use href="#i-drop"/></svg></span>
+            <span class="status-badge unknown" id="humBadge">Menunggu</span>
+          </div>
+          <p class="sensor-label">Kelembapan</p>
+          <div class="sensor-value"><strong id="humValue">--</strong><span>%</span></div>
+          <div class="meter"><i id="humMeter"></i></div>
+          <p class="sensor-foot">Ideal 40 - 60%</p>
+        </article>
+
+        <article class="card sensor-card" id="sensor-air">
+          <div class="sensor-top">
+            <span class="sensor-icon i-air"><svg><use href="#i-wind"/></svg></span>
+            <span class="status-badge unknown" id="airBadge">Menunggu</span>
+          </div>
+          <p class="sensor-label">Kualitas udara</p>
+          <div class="sensor-value"><strong id="airValue">--</strong><span>/100</span></div>
+          <div class="meter"><i id="airMeter"></i></div>
+          <p class="sensor-foot">MQ-135 relatif, makin kecil makin baik</p>
+        </article>
+
+        <article class="card sensor-card" id="sensor-distance">
+          <div class="sensor-top">
+            <span class="sensor-icon i-dist"><svg><use href="#i-ruler"/></svg></span>
+            <span class="status-badge unknown" id="distBadge">Menunggu</span>
+          </div>
+          <p class="sensor-label">Jarak ke layar</p>
+          <div class="sensor-value"><strong id="distValue">--</strong><span>cm</span></div>
+          <div class="meter"><i id="distMeter"></i></div>
+          <p class="sensor-foot" id="presenceFoot">Ideal 50 - 90 cm</p>
+        </article>
+      </div>
+
+      <div class="charts-grid">
+        <article class="card chart-card">
+          <div class="section-head compact">
+            <div>
+              <span class="eyebrow">15 menit terakhir</span>
+              <h3>Tren lingkungan</h3>
+            </div>
+            <span class="chart-legend-note">suhu / kelembapan / udara</span>
+          </div>
+          <div class="chart-wrap"><canvas id="chartEnv"></canvas></div>
+        </article>
+        <article class="card chart-card">
+          <div class="section-head compact">
+            <div>
+              <span class="eyebrow">15 menit terakhir</span>
+              <h3>Tren kualitas studio</h3>
+            </div>
+            <span class="chart-legend-note">cahaya / noise</span>
+          </div>
+          <div class="chart-wrap"><canvas id="chartStudio"></canvas></div>
+        </article>
+      </div>
+    </section>
+
+    <aside class="col-side">
+      <article class="card health-card">
+        <div class="section-head compact">
+          <div>
+            <span class="eyebrow">Skor kesehatan</span>
+            <h3>Kondisi kreator</h3>
+          </div>
+          <span class="status-badge unknown" id="fatigueBadge">Heuristic</span>
+        </div>
+        <div class="health-main">
+          <div class="score-ring small score-bad" id="healthRing" style="--score: 0">
+            <div class="ring-inner">
+              <strong id="healthScore">0</strong>
+              <span>/100</span>
+            </div>
+          </div>
+          <div class="health-copy">
+            <div class="fatigue-row"><span>Risiko kelelahan</span><b id="fatigueValue">0%</b></div>
+            <div class="progress"><i id="fatigueBar"></i></div>
+            <p id="fatigueLabel">Menunggu data sesi.</p>
+          </div>
+        </div>
+        <div class="mini-stats">
+          <div><span>Duduk</span><b id="statSitting">0m</b></div>
+          <div><span>Istirahat</span><b id="statBreaks">0</b></div>
+          <div><span>Alert postur</span><b id="statPosture">0</b></div>
+          <div><span>Alert noise</span><b id="statNoiseAlerts">0</b></div>
+        </div>
+      </article>
+
+      <article class="card session-card">
+        <div class="section-head compact">
+          <div>
+            <span class="eyebrow">Sesi studio</span>
+            <h3 id="sessionTitle">Belum ada sesi</h3>
+          </div>
+          <span class="status-badge unknown" id="sessionBadge">Idle</span>
+        </div>
+        <div class="session-timer" id="sessionTimer">00:00:00</div>
+        <button class="onair-toggle" id="onairToggle" type="button" aria-pressed="false">
+          <span class="toggle-track"><i></i></span>
+          <span class="toggle-copy">
+            <b id="onairLabel">Mulai ON AIR</b>
+            <small id="onairSource">Manual / OBS</small>
+          </span>
+        </button>
+        <div class="button-grid">
+          <button class="btn ghost" id="breakBtn" type="button"><svg><use href="#i-coffee"/></svg> Sudah istirahat</button>
+          <button class="btn ghost" id="stopBtn" type="button"><svg><use href="#i-x"/></svg> Akhiri sesi</button>
+          <button class="btn ghost" id="testDiscordBtn" type="button"><svg><use href="#i-discord"/></svg> Tes Discord</button>
+          <button class="btn ghost" id="exportBtn" type="button"><svg><use href="#i-download"/></svg> Export CSV</button>
+        </div>
+      </article>
+
+      <article class="card scenario-card">
+        <div class="section-head compact">
+          <div>
+            <span class="eyebrow">Kontrol demo</span>
+            <h3>Skenario simulator</h3>
+          </div>
+          <span class="status-badge info" id="scenarioBadge">Auto</span>
+        </div>
+        <div class="scenario-grid" id="scenarioGrid">
+          <button type="button" data-scenario="auto">Auto</button>
+          <button type="button" data-scenario="normal">Normal</button>
+          <button type="button" data-scenario="dark">Gelap</button>
+          <button type="button" data-scenario="noisy">Berisik</button>
+          <button type="button" data-scenario="hot">Panas</button>
+          <button type="button" data-scenario="stuffy">Pengap</button>
+          <button type="button" data-scenario="close">Dekat</button>
+          <button type="button" data-scenario="live">Live</button>
+          <button type="button" data-scenario="absent">Absen</button>
+        </div>
+        <p class="scenario-hint" id="scenarioHint">Klik skenario untuk memaksa kondisi selama 45 detik. Berguna saat demo.</p>
+      </article>
+
+      <article class="card alerts-card">
+        <div class="section-head compact">
+          <div>
+            <span class="eyebrow">Peringatan</span>
+            <h3>Alert aktif</h3>
+          </div>
+          <span class="count-badge" id="alertCount">0</span>
+        </div>
+        <div class="alerts-list" id="alertsList">
+          <div class="alert-empty">
+            <svg><use href="#i-check"/></svg>
+            <p>Belum ada alert. Jalankan simulator untuk melihat peringatan.</p>
+          </div>
+        </div>
+      </article>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <span>StreamSense v0.1.0</span>
+    <span class="footer-dot"></span>
+    <span>Topik MQTT <b id="topicLabel">-</b></span>
+    <span class="footer-dot"></span>
+    <span>Perangkat <b id="deviceLabel">-</b></span>
+  </footer>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <div class="modal" id="summaryModal" hidden>
+    <div class="modal-card">
+      <button class="modal-close" id="summaryClose" type="button" aria-label="Tutup"><svg><use href="#i-x"/></svg></button>
+      <span class="eyebrow">Laporan sesi</span>
+      <h2 id="summaryTitle">Sesi selesai</h2>
+      <div class="summary-grid" id="summaryGrid"></div>
+      <p class="summary-note">Ringkasan ini juga dikirim ke Discord bila webhook aktif.</p>
+    </div>
+  </div>
+
+  <script src="/static/vendor/chart.umd.min.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

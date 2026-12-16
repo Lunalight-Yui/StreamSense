@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+data/*.db
+data/*.db-*
+data/*.csv
+logs/
+ml/artifacts/*.joblib
+ml/artifacts/*.csv
+.pytest_cache/
+.DS_Store
