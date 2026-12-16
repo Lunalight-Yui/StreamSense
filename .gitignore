@@ -4,3 +4,5 @@ secrets.h
 *:Zone.Identifier
 data-training/correct/*
 data-training/warn/*
+__pycache__/
+*.pyc
